@@ -5,46 +5,80 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Anu is a Computer Science student and aspiring software & web developer who designs and builds clean, user-focused experiences."
+      content="Anupriya G — AI enthusiast and Computer Science student building intelligent applications using Machine Learning, Python, React, and modern web technologies."
     />
-    <meta name="author" content="Anu" />
+    <meta name="author" content="Anupriya G" />
+    <title>Anupriya — AI Engineer & Full-Stack Developer</title>
 
-    <title>Anu | Computer Science Student & Aspiring Developer</title>
-
-    <!-- Basic SEO -->
     <meta name="robots" content="index, follow" />
     <meta
       property="og:title"
-      content="Anu | Computer Science Student & Aspiring Developer"
+      content="Anupriya G — AI Engineer & Full-Stack Developer"
     />
     <meta
       property="og:description"
-      content="Portfolio of Anu, a Computer Science student passionate about web development, programming, and UI/UX design."
+      content="Portfolio of Anupriya G, a Computer Science student building immersive, scalable web applications."
     />
     <meta property="og:type" content="website" />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
     <link rel="stylesheet" href="styles.css" />
   </head>
-
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- custom cursor -->
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+
+    <!-- scroll progress -->
+    <div class="scroll-progress" aria-hidden="true">
+      <span id="scroll-progress-bar"></span>
+    </div>
+
+    <!-- side dot navigation -->
+    <nav class="dot-nav" aria-label="Section navigation">
+      <a
+        href="#home"
+        class="dot-nav__item dot-nav__item--active"
+        data-label="Home"
+      ></a>
+      <a href="#about" class="dot-nav__item" data-label="About"></a>
+      <a href="#skills" class="dot-nav__item" data-label="Skills"></a>
+      <a href="#projects" class="dot-nav__item" data-label="Projects"></a>
+      <a href="#experience" class="dot-nav__item" data-label="Experience"></a>
+      <a href="#education" class="dot-nav__item" data-label="Education"></a>
+      <a href="#certifications" class="dot-nav__item" data-label="Certs"></a>
+      <a href="#contact" class="dot-nav__item" data-label="Contact"></a>
+    </nav>
+
     <!-- ================= NAVBAR ================= -->
     <header class="site-header">
       <nav class="nav" aria-label="Main navigation">
-        <a href="#home" class="nav__logo" aria-label="Anu - Home">
-          <span class="nav__logo-mark"></span>
-          <span class="nav__logo-text">Anupriya G </span>
+        <a href="#home" class="nav__logo" aria-label="Anupriya G — Home">
+          <span class="nav__logo-bracket">&lt;</span>Anupriya<span
+            class="nav__logo-bracket"
+            >/&gt;</span
+          >
         </a>
 
         <button
           class="nav__toggle"
           aria-label="Toggle navigation menu"
           aria-expanded="false"
+          aria-controls="nav-menu"
         >
           <span class="nav__toggle-line"></span>
           <span class="nav__toggle-line"></span>
         </button>
 
-        <ul class="nav__menu">
+        <ul class="nav__menu" id="nav-menu">
           <li><a href="#home" class="nav__link nav__link--active">Home</a></li>
           <li><a href="#about" class="nav__link">About</a></li>
           <li><a href="#skills" class="nav__link">Skills</a></li>
@@ -54,103 +88,183 @@
           <li>
             <a href="#certifications" class="nav__link">Certifications</a>
           </li>
-          <li><a href="#contact" class="nav__link">Contact</a></li>
+          <li>
+            <a href="#contact" class="nav__link nav__link--cta">Contact</a>
+          </li>
         </ul>
       </nav>
     </header>
 
-    <main>
+    <main id="main">
       <!-- ================= HERO ================= -->
       <section id="home" class="section hero" aria-labelledby="hero-heading">
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero__mesh" aria-hidden="true"></div>
+
         <div class="container hero__content">
-          <div class="hero__text reveal">
-            <p class="hero__eyebrow">
-              Computer Science Student · Aspiring Software Developer
+          <div class="hero__text">
+            <p class="eyebrow reveal">
+              <span class="status-dot"></span> Open to Full-Stack Developer, AI
+              Engineer and Software Developer roles
             </p>
-           <h1 id="hero-heading" class="hero__title">
-              Hi, I’m <span class="accent-text">Anupriya</span> —
-              <span class="fade-role"></span>
+            <h1 id="hero-heading" class="hero__title">
+              <span class="hero__kinetic" data-text="Anupriya G"
+                >Anupriya G
+              </span>
             </h1>
-            <p class="hero__subtitle">
-              I design and build clean, user-focused websites and enjoy turning
-              ideas into real-world projects with elegant code and thoughtful
-              design.
+            <p class="hero__role-line reveal">
+              I build
+              <span class="hero__role" id="hero-role" aria-live="polite"
+                >AI-powered applications</span
+              >
+            </p>
+            <p class="hero__subtitle reveal">
+              I'm a final-year Computer Science student passionate about
+              Artificial Intelligence, Machine Learning, and Full-Stack
+              Development. I build intelligent applications that combine modern
+              web technologies with AI to solve real-world problems.
             </p>
 
-            <div class="hero__cta">
-              <a href="#projects" class="btn btn--primary">View Projects</a>
-              <a href="Anu_Resume.pdf" class="btn btn--ghost" download>
-                Download Resume
-              </a>
+            <div class="hero__cta reveal">
+              <a href="#projects" class="btn btn--primary magnetic"
+                ><span>View Projects</span></a
+              >
+              <a href="Anu_Resume.pdf" class="btn btn--ghost magnetic" download
+                ><span>Download Résumé</span></a
+              >
             </div>
 
-            <div class="hero__meta"></div>
+            <ul class="hero__stats reveal">
+              <li>
+                <span class="hero__stats-num" data-count="4">0</span>
+                <span class="hero__stats-label">internship</span>
+              </li>
+
+              <li>
+                <span class="hero__stats-num" data-count="6">0</span>
+                <span class="hero__stats-label">Projects</span>
+              </li>
+
+              <li>
+                <span class="hero__stats-num" data-count="8" data-decimal="0"
+                  >0</span
+                >
+                <span class="hero__stats-label">CGPA</span>
+              </li>
+            </ul>
           </div>
 
-          <div class="hero__visual reveal" aria-hidden="true">
-            <div class="hero__orb hero__orb--primary"></div>
-            <div class="hero__orb hero__orb--secondary"></div>
-            <div class="hero__card">
-              <div class="hero__status-dot"></div>
-              <p class="hero__card-title">Currently exploring</p>
-              <p class="hero__card-body">
-                Web development · UI/UX · Software development
-              </p>
+          <div class="hero__visual" aria-hidden="true">
+            <div class="orbit-badge orbit-badge--1 tilt" data-depth="0.6">
+              React
+            </div>
+            <div class="orbit-badge orbit-badge--2 tilt" data-depth="0.9">
+              Machine Learning
+            </div>
+            <div class="orbit-badge orbit-badge--3 tilt" data-depth="0.4">
+              Python
+            </div>
+            <div class="orbit-badge orbit-badge--4 tilt" data-depth="0.75">
+              FastAPI
+            </div>
+
+            <div class="code-card tilt" data-depth="0.15">
+              <div class="code-card__titlebar">
+                <span class="code-card__dot code-card__dot--red"></span>
+                <span class="code-card__dot code-card__dot--yellow"></span>
+                <span class="code-card__dot code-card__dot--green"></span>
+                <span class="code-card__filename">profile.js</span>
+              </div>
+
+              <pre
+                class="code-card__body"
+              ><code><span class="ck">const</span> <span class="cv">developer</span> = {
+  <span class="cp">name</span>: <span class="cs">"Anupriya Ganesan"</span>,
+  <span class="cp">role</span>: [<span class="cs">"AI Engineer","Full-Stack Developer"</span>]
+  <span class="cp">focus</span>: [<span class="cs">"React","AI","Python","FastAPI"</span>]
+  <span class="cp">learning</span>: <span class="cs">"AI systems"</span>,
+  <span class="cp">status</span>: <span class="cs">"open to opportunities"</span>
+};</code></pre>
+
+              <div class="code-card__footer">
+                <span class="status-dot"></span> Available for internships &amp;
+                entry-level roles
+              </div>
             </div>
           </div>
         </div>
+
+        <a
+          href="#about"
+          class="scroll-cue"
+          aria-label="Scroll to about section"
+        >
+          <span class="scroll-cue__mouse"
+            ><span class="scroll-cue__wheel"></span
+          ></span>
+          <span class="scroll-cue__label">Scroll</span>
+        </a>
       </section>
 
       <!-- ================= ABOUT ================= -->
-      <section id="about" class="section" aria-labelledby="about-heading">
-        <div class="container section__inner section__inner--split">
-          <div class="section__header reveal">
-            <p class="section__eyebrow">About Me</p>
-            <h2 id="about-heading" class="section__title">
-              A curious mind with a builder’s mindset
-            </h2>
+      <section id="about" class="about-section">
+        <!-- Left Section -->
+
+        <div class="left-section">
+          <span class="section-tag">// about</span>
+
+          <h2>Building intelligent solutions with code and creativity</h2>
+
+          <p class="subtitle">
+            Combining computer science fundamentals with AI and real-world
+            projects.
+          </p>
+
+          <div class="profile-container">
+            <img src="anu.png" alt="Anupriya" />
           </div>
 
-          <div class="about__card card reveal">
-            <div class="about__avatar" role="img" aria-label="Avatar of Anu">
-              <span class="about__avatar-text">A</span>
-            </div>
-            <div class="about__card-text">
-              <p class="about__card-title">Anu</p>
-              <p class="about__card-subtitle">
-                Computer Science Student · Aspiring Software &amp; Web Developer
-              </p>
-              <p class="about__card-meta">
-                Focus: Web Development · Programming · UI/UX
-              </p>
-            </div>
-          </div>
+          <h2>Anupriya Ganesan</h2>
 
-          <section id="about" class="about">
-            <div class="about-container">
-              <div class="about-image">
-                <img src="anu.png" alt="Anu's photo" />
-              </div>
+          <p class="role">AI Engineer · Full-Stack Developer</p>
+        </div>
 
-              <div class="about-content"></div>
-            </div>
-          </section>
+        <!-- Right Section -->
 
-          <div class="about__content reveal">
-            <p class="about__text">
-             I’m a <b>third-year Computer Science Engineering student </b> with a strong focus on<b> full-stack web development</b> and a growing interest in<b> Artificial Intelligence.</b> I enjoy transforming ideas and problem statements into scalable, user-friendly applications.
+        <div class="right-section">
+          <p class="about__text">
+            I'm a
+            <strong>final-year Computer Science Engineering student</strong>
+            passionate about
+            <strong
+              >Artificial Intelligence, Machine Learning, and Full-Stack
+              Development</strong
+            >. I enjoy transforming ideas into intelligent applications that
+            solve real-world problems.
+          </p>
 
-Through hands-on internship experience, I have worked with technologies like<b> HTML, CSS, React.js, Node.js, and SQL </b>to build real-world projects. I focus on writing clean, maintainable code and designing intuitive user interfaces while collaborating effectively using industry tools.
+          <p class="about__text">
+            I have built projects such as an
+            <strong>AI Resume Analyzer</strong>,
+            <strong>Medical Report Simplifier</strong>, and
+            <strong>VoiceFlow AI</strong>
+            using Python, React, FastAPI, and AI technologies. These projects
+            helped me gain practical experience in building modern web and
+            AI-powered applications.
+          </p>
 
-I’m a continuous learner, actively exploring modern web technologies, UI/UX practices, and system design concepts. My goal is to start my career as a <b>software or web developer,</b> where I can contribute to impactful products and grow as a developer in a collaborative environment.
-            </p>
-            
+          <p class="about__text">
+            Currently, I'm strengthening my knowledge in machine learning,
+            recommendation systems, computer vision, and AI model development.
+            My goal is to begin my career as an
+            <strong>AI Engineer or Full-Stack Developer</strong> and contribute
+            to impactful products that make a difference.
+          </p>
 
-            <div class="about__highlights" aria-label="Personal highlights">
-              <span class="chip">Student</span>
-              <span class="chip">Learner</span>
-              <span class="chip">Developer</span>
-            </div>
+          <div class="badges">
+            <span>AI Enthusiast</span>
+            <span>Problem Solver</span>
+            <span>Continuous Learner</span>
           </div>
         </div>
       </section>
@@ -163,9 +277,9 @@ I’m a continuous learner, actively exploring modern web technologies, UI/UX pr
       >
         <div class="container">
           <div class="section__header reveal">
-            <p class="section__eyebrow">Skills</p>
+            <p class="eyebrow">// skills</p>
             <h2 id="skills-heading" class="section__title">
-              Technical strengths & tools I work with
+              Technical strengths &amp; tools I work with
             </h2>
             <p class="section__subtitle">
               A growing toolkit focused on building reliable, user-centric
@@ -174,111 +288,106 @@ I’m a continuous learner, actively exploring modern web technologies, UI/UX pr
           </div>
 
           <div class="skills__grid">
-            <article class="card skills__card reveal">
-              <h3 class="card__title">Programming</h3>
+            <article class="card glass skills__card tilt reveal">
+              <span class="skills__glyph">💻</span>
+              <h3 class="card__title">Programming Languages</h3>
               <p class="card__subtitle">
                 Writing clean, logical code to solve real problems.
               </p>
               <ul class="tag-list">
-                <li>
-                  <span class="tag">Java</span>
-                  <span class="tag__desc"
-                    >Object-oriented programming and problem solving</span
-                  >
-                </li>
-                <li>
-                  <span class="tag">Python</span>
-                  <span class="tag__desc"
-                    >Data handling, scripting, and automation</span
-                  >
-                </li>
-                <li>
-                  <span class="tag">C programming</span>
-                  <span class="tag__desc">Problem solving and programming</span>
-                </li>
+                <li><span class="tag">Python</span></li>
+                <li><span class="tag">Java</span></li>
               </ul>
             </article>
 
-            <article class="card skills__card reveal">
-              <h3 class="card__title">Web Development</h3>
+            <article class="card glass skills__card tilt reveal">
+              <span class="skills__glyph">🌐</span>
+              <h3 class="card__title">Web Technologies</h3>
               <p class="card__subtitle">
-                Creating responsive, accessible, and semantic interfaces.
+                Developing responsive and user-friendly web applications with
+                modern frontend and backend technologies.
               </p>
               <ul class="tag-list">
-                <li>
-                  <span class="tag">HTML</span>
-                  <span class="tag__desc">Semantic structure and content</span>
-                </li>
-                <li>
-                  <span class="tag">CSS</span>
-                  <span class="tag__desc"
-                    >Modern layouts, transitions, and responsive design</span
-                  >
-                </li>
-                <li>
-                  <span class="tag">JavaScript</span>
-                  <span class="tag__desc"
-                    >Interactive and dynamic web features</span
-                  >
-                </li>
-                <li>
-                  <span class="tag">React</span>
-                  <span class="tag__desc"
-                    >Component-based UI development fundamentals</span
-                  >
-                </li>
+                <li><span class="tag">HTML</span></li>
+                <li><span class="tag">CSS</span></li>
+                <li><span class="tag">JavaScript</span></li>
+                <li><span class="tag">React.js</span></li>
+                <li><span class="tag">Tailwind CSS</span></li>
+                <li><span class="tag">Bootstrap</span></li>
               </ul>
             </article>
 
-            <article class="card skills__card reveal">
-              <h3 class="card__title">Tools & Design</h3>
+            <article class="card glass skills__card tilt reveal">
+              <span class="skills__glyph">🤖</span>
+              <h3 class="card__title">AI/ML</h3>
               <p class="card__subtitle">
-                Bringing structure to code and polish to interfaces.
+                Exploring intelligent systems using machine learning, natural
+                language processing, and data-driven approaches.
               </p>
               <ul class="tag-list">
-                <li>
-                  <span class="tag">Git &amp; GitHub</span>
-                  <span class="tag__desc"
-                    >Version control and collaborative workflows</span
-                  >
-                </li>
-                <li>
-                  <span class="tag">Figma · Framer · Canva</span>
-                  <span class="tag__desc"
-                    >Wireframing, prototyping, and visual design</span
-                  >
-                </li>
-                <li>
-                  <span class="tag">NetBeans · VS Code</span>
-                  <span class="tag__desc"
-                    >Everyday development environments</span
-                  >
-                </li>
-                <li>
-                  <span class="tag">Excel</span>
-                  <span class="tag__desc">Data analysis and reporting</span>
-                </li>
+                <li><span class="tag">Generative AI</span></li>
+                <li><span class="tag">NLP</span></li>
+                <li><span class="tag">OCR</span></li>
               </ul>
             </article>
 
-            <article class="card skills__card reveal">
-              <h3 class="card__title">Databases & Cloud</h3>
+            <article class="card glass skills__card tilt reveal">
+              <span class="skills__glyph">⚙️</span>
+              <h3 class="card__title">Frameworks & Backend</h3>
               <p class="card__subtitle">
-                Working with data and cloud-powered environments.
+                Building scalable applications and APIs using modern frameworks
+                and tools.
               </p>
               <ul class="tag-list">
-                <li>
-                  <span class="tag">MySQL</span>
-                  <span class="tag__desc"
-                    >Relational database design and queries</span
-                  >
-                </li>
-                <li>
-                  <span class="tag">Oracle Cloud (Certified)</span>
-                  <span class="tag__desc"
-                    >Fundamentals of cloud infrastructure</span
-                  >
-                </li>
+                <li><span class="tag">FastAPI</span></li>
+                <li><span class="tag">Streamlit</span></li>
+
+                <li><span class="tag">REST APIs</span></li>
+              </ul>
+            </article>
+
+            <article class="card glass skills__card tilt reveal">
+              <span class="skills__glyph">🛠️</span>
+              <h3 class="card__title">Tools &amp; Technologies</h3>
+              <p class="card__subtitle">
+                Using modern tools to design, develop, collaborate, and deploy
+                scalable applications.
+              </p>
+              <ul class="tag-list">
+                <li><span class="tag">Git &amp; GitHub</span></li>
+                <li><span class="tag">Figma · Framer · Canva</span></li>
+                <li><span class="tag">NetBeans · VS Code</span></li>
+                <li><span class="tag">Excel</span></li>
+                <li><span class="tag">n8n</span></li>
+              </ul>
+            </article>
+
+            <article class="card glass skills__card tilt reveal">
+              <span class="skills__glyph">☁️</span>
+
+              <h3 class="card__title">Cloud & Deployment</h3>
+
+              <p class="card__subtitle">
+                Deploying and managing applications on cloud platforms.
+              </p>
+
+              <ul class="tag-list">
+                <li><span class="tag">Render</span></li>
+                <li><span class="tag">Vercel</span></li>
+                <li><span class="tag">Netlify</span></li>
+              </ul>
+            </article>
+
+            <article class="card glass skills__card tilt reveal">
+              <span class="skills__glyph">🛢️</span>
+              <h3 class="card__title">Databases</h3>
+              <p class="card__subtitle">
+                Managing and organizing data efficiently using relational and
+                NoSQL databases.
+              </p>
+              <ul class="tag-list">
+                <li><span class="tag">MySQL</span></li>
+                <li><span class="tag">MongoDB</span></li>
               </ul>
             </article>
           </div>
@@ -289,341 +398,468 @@ I’m a continuous learner, actively exploring modern web technologies, UI/UX pr
       <section id="projects" class="section" aria-labelledby="projects-heading">
         <div class="container">
           <div class="section__header reveal">
-            <p class="section__eyebrow">Projects</p>
+            <p class="eyebrow">// projects</p>
             <h2 id="projects-heading" class="section__title">
               Turning ideas into working solutions
             </h2>
             <p class="section__subtitle">
-              A selection of academic and personal projects that highlight my
-              approach to building useful, well-structured applications.
+              A collection of AI, full-stack, and automation projects that
+              demonstrate my skills in problem-solving, software engineering,
+              and intelligent application development.
             </p>
           </div>
 
           <div class="projects__grid">
-            <!-- Project 1 -->
-            <article class="card project-card reveal">
+            <article class="card glass project-card tilt spotlight reveal">
               <div class="project-card__header">
-                <h3 class="card__title">
-                  Event Hub – Student Event Management App
-                </h3>
-                <span class="project-card__label">Academic Project</span>
+                <h3 class="card__title">AI Resume Analyzer</h3>
+                <span class="project-card__label">AI Project</span>
               </div>
-              <p class="card__body">
-                A web-based application designed to manage and showcase college
-                events, enabling students and faculty to post, explore, and
-                engage with upcoming events in a centralized platform.
-              </p>
-              <ul class="project-card__features">
-                <li>
-                  Role-based access for students and faculty to create and
-                  manage events
-                </li>
-                <li>
-                  Event browsing with likes/interest tracking for student
-                  participation
-                </li>
-                <li>
-                  Responsive and user-friendly interface for seamless access
-                  across devices
-                </li>
-              </ul>
-              <div class="project-card__tech">
-                <span>Java</span>
-                <span>MySQL</span>
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>JavaScript</span>
-              </div>
-              <div class="project-card__actions"></div>
-            </article>
 
-            <!-- Project 2 -->
-            <article class="card project-card reveal">
-              <div class="project-card__header">
-                <h3 class="card__title">Donify – Donation Platform Website</h3>
-                <span class="project-card__label">Personal Project</span>
-              </div>
-              <p class="card__body">
-                A responsive donation platform website that enables users to
-                explore causes and support them through a clean, user-friendly
-                interface focused on trust and accessibility.
-              </p>
-              <ul class="project-card__features">
-                <li>
-                  Designed intuitive landing pages to showcase donation causes
-                  and impact
-                </li>
-                <li>
-                  Implemented responsive layouts for seamless experience across
-                  devices
-                </li>
-                <li>
-                  Focused on clear content structure, accessibility, and modern
-                  UI design
-                </li>
-              </ul>
-              <div class="project-card__tech">
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>JavaScript</span>
-                <span>Figma</span>
-              </div>
-              <div class="project-card__actions"></div>
-            </article>
+              <p class="card__subtitle">AI-Powered Resume Screening Platform</p>
 
-            <!-- Project 3 -->
-            <article class="card project-card reveal">
-              <div class="project-card__header">
-                <h3 class="card__title">
-                  Connexa – Healthcare Networking Web Application
-                </h3>
-                <span class="project-card__label">Academic Project</span>
-              </div>
               <p class="card__body">
-                A comprehensive healthcare networking web application designed
-                to connect users for professional collaboration and networking
-                in a secure, responsive environment.
+                An AI-powered web application that analyzes resumes against job
+                descriptions, calculates a match score, and provides
+                personalized feedback to improve candidate profiles.
               </p>
-              <ul class="project-card__features">
-                <li>
-                  Implemented user authentication to ensure secure access and
-                  profile management
-                </li>
-                <li>
-                  Enabled user connections and collaboration through an
-                  interactive web interface
-                </li>
-                <li>
-                  Designed responsive layouts for seamless usage across devices
-                </li>
-              </ul>
-              <div class="project-card__tech">
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>Figma</span>
-                <span>JavaScript</span>
-              </div>
-              <div class="project-card__actions"></div>
-            </article>
 
-            <!-- Project 4 -->
-            <article class="card project-card reveal">
-              <div class="project-card__header">
-                <h3 class="card__title">Personal Portfolio Website</h3>
-                <span class="project-card__label">This Site</span>
-              </div>
-              <p class="card__body">
-                A fully responsive dark-themed portfolio that showcases my
-                background, skills, and projects with a focus on clarity,
-                accessibility, and smooth user experience.
-              </p>
               <ul class="project-card__features">
-                <li>Modern dark UI with subtle gradients and glow effects</li>
-                <li>Scroll-based animations and micro-interactions</li>
-                <li>SEO-friendly, accessible structure</li>
+                <li>Resume parsing and keyword extraction</li>
+                <li>AI-powered match score generation</li>
+                <li>Detailed skill-gap analysis</li>
+                <li>Real-time analysis with React and FastAPI</li>
               </ul>
+
               <div class="project-card__tech">
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>JavaScript</span>
+                <span>Python</span>
+                <span>FastAPI</span>
+                <span>React</span>
+                <span>NLP</span>
+                <span>Gemini API</span>
               </div>
+
               <div class="project-card__actions">
                 <a
-                  href="#home"
+                  href="https://ai-resume-analyzer-frontend-d3pg.onrender.com/"
                   class="btn btn--ghost btn--sm"
-                  aria-label="View this portfolio"
                   >View Live</a
                 >
+
                 <a
-                  href="https://github.com/ANUPRIYA1881"
+                  href="https://github.com/ANUPRIYA1881/AI-Resume-Analyzer"
                   class="btn btn--text btn--sm"
-                  aria-label="View Personal Portfolio Website source code on GitHub"
                   target="_blank"
-                  rel="noopener noreferrer"
-                  >GitHub</a
                 >
+                  GitHub
+                </a>
               </div>
             </article>
-            <!-- Project 5 -->
-            <article class="card project-card reveal">
+
+            <article class="card glass project-card tilt spotlight reveal">
               <div class="project-card__header">
-                <h3 class="card__title">
-                  Attendance Analytics - Automated Attendance Tracker
-                </h3>
-                <span class="project-card__label">Academic Project</span>
+                <h3 class="card__title">Medical Report Simplifier</h3>
+                <span class="project-card__label">AI Project</span>
               </div>
-              <p class="card__body">
-                A Java-based automated attendance tracking system that processes
-                CSV files to calculate employee working hours with scheduled and
-                manual execution support.
+
+              <p class="card__subtitle">
+                Intelligent Medical Report Simplification System
               </p>
+
+              <p class="card__body">
+                An intelligent web application that simplifies complex medical
+                reports into easy-to-understand explanations, helping users
+                understand diagnoses, laboratory results, and medical
+                terminology.
+              </p>
+
               <ul class="project-card__features">
-                <li>
-                  Developed a Java application using Apache NetBeans and
-                  packaged it as a JAR file
-                </li>
-                <li>
-                  Automated daily, weekly, and monthly working hour calculations
-                  from CSV attendance data
-                </li>
-                <li>
-                  Integrated email notifications to send calculated work-hour
-                  reports to corresponding employees
-                </li>
-                <li>
-                  Used BAT scripts and Windows Task Scheduler for automated
-                  execution with manual upload fallback
-                </li>
+                <li>Extracts text from reports using OCR</li>
+                <li>Simplifies medical terminology using AI</li>
+                <li>Supports PDF and image-based reports</li>
+                <li>Interactive "Ask My Report" feature</li>
               </ul>
+
               <div class="project-card__tech">
-                <span>Apache NetBeans</span>
-                <span>JAR</span>
-                <span>Java</span>
-                <span>Batch Script</span>
-                <span>Windows Task Scheduler</span>
-                <span>CSV</span>
-                <span>Email Integration</span>
+                <span>Python</span>
+                <span>FastAPI</span>
+                <span>React</span>
+                <span>OCR</span>
+                <span>Gemini API</span>
               </div>
+
               <div class="project-card__actions">
                 <a
-                  href="https://github.com/ANUPRIYA1881"
+                  href="https://ai-medical-report-simplifier.onrender.com"
                   class="btn btn--ghost btn--sm"
-                  aria-label="View this portfolio"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >View Project</a
+                  >View Live</a
                 >
+
                 <a
-                  href="https://github.com/ANUPRIYA1881"
+                  href="https://github.com/ANUPRIYA1881/AI-Medical-Report-Simplifier"
                   class="btn btn--text btn--sm"
-                  aria-label="View Personal Portfolio Website source code on GitHub"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >GitHub</a
                 >
+                  GitHub
+                </a>
               </div>
-            
+            </article>
+
+            <article class="card glass project-card tilt spotlight reveal">
+              <div class="project-card__header">
+                <h3 class="card__title">VoiceFlow AI</h3>
+                <span class="project-card__label">AI Project</span>
+              </div>
+
+              <p class="card__subtitle">
+                Real-Time Conversational Voice Assistant
+              </p>
+
+              <p class="card__body">
+                A voice-enabled AI assistant that converts speech to text,
+                processes user queries using artificial intelligence, and
+                generates spoken responses in real time through an interactive
+                interface.
+              </p>
+
+              <ul class="project-card__features">
+                <li>Real-time speech-to-text conversion</li>
+                <li>Natural language understanding</li>
+                <li>Text-to-speech response generation</li>
+                <li>Interactive Streamlit user interface</li>
+              </ul>
+
+              <div class="project-card__tech">
+                <span>Python</span>
+                <span>Streamlit</span>
+                <span>Speech Recognition</span>
+                <span>Text-to-Speech</span>
+                <span>Gemini API</span>
+                <span>Deepgram API</span>
+              </div>
+
+              <div class="project-card__actions">
+                <a
+                  href="https://voice-flow-ai.streamlit.app/"
+                  class="btn btn--ghost btn--sm"
+                  >View Live</a
+                >
+
+                <a
+                  href="https://github.com/ANUPRIYA1881/Voice-Flow-AI"
+                  class="btn btn--text btn--sm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+              </div>
+            </article>
+
+            <article class="card glass project-card tilt spotlight reveal">
+              <div class="project-card__header">
+                <h3 class="card__title">Real-Time Price Monitoring System</h3>
+                <span class="project-card__label">Automation Project</span>
+              </div>
+
+              <p class="card__subtitle">Automated Price Tracking Platform</p>
+
+              <p class="card__body">
+                An automated system that tracks product prices across websites,
+                stores historical data, detects price changes, and instantly
+                sends notifications.
+              </p>
+
+              <ul class="project-card__features">
+                <li>Scrapes product data from multiple websites</li>
+                <li>Stores price history in MongoDB</li>
+                <li>Detects price increases and decreases</li>
+                <li>Sends instant Slack notifications</li>
+              </ul>
+
+              <div class="project-card__tech">
+                <span>Python</span>
+                <span>BeautifulSoup</span>
+                <span>MongoDB</span>
+                <span>Slack API</span>
+                <span>HTML/CSS</span>
+              </div>
+
+              <div class="project-card__actions">
+                <a
+                  href="https://github.com/ANUPRIYA1881/Real-time-monitoring-system"
+                  class="btn btn--text btn--sm"
+                  target="_blank"
+                >
+                  GitHub
+                </a>
+              </div>
+            </article>
+
+            <article class="card glass project-card tilt spotlight reveal">
+              <div class="project-card__header">
+                <h3 class="card__title">Personal Portfolio</h3>
+                <span class="project-card__label">Portfolio</span>
+              </div>
+
+              <p class="card__subtitle">
+                AI Engineer & Full-Stack Developer Portfolio
+              </p>
+
+              <p class="card__body">
+                An interactive portfolio that highlights my expertise in AI,
+                machine learning, and full-stack development through real-world
+                projects, technical skills, and hands-on experience.
+              </p>
+
+              <ul class="project-card__features">
+                <li>Interactive UI with smooth animations</li>
+                <li>Showcases AI and web development projects</li>
+                <li>Fully responsive and optimized design</li>
+                <li>Dark-themed modern UI design</li>
+              </ul>
+
+              <div class="project-card__tech">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+              </div>
+
+              <div class="project-card__actions">
+                <a href="#home" class="btn btn--ghost btn--sm">View Live</a>
+
+                <a
+                  href="https://github.com/ANUPRIYA1881/Portfolio"
+                  class="btn btn--text btn--sm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+              </div>
+            </article>
+
+            <article class="card glass project-card tilt spotlight reveal">
+              <div class="project-card__header">
+                <h3 class="card__title">Attendance Analytics</h3>
+                <span class="project-card__label">Academic</span>
+              </div>
+              <p class="card__subtitle">Employee Attendance Analytics System</p>
+              <p class="card__body">
+                A Java-based automated attendance tracking system that processes
+                CSV files to calculate employee working hours, with scheduled
+                and manual execution support.
+              </p>
+              <ul class="project-card__features">
+                <li>Built with Apache NetBeans, packaged as a JAR</li>
+                <li>Automated daily / weekly / monthly hour calculations</li>
+                <li>Email notifications with work-hour reports</li>
+                <li>Automated scheduling using Windows Task Scheduler</li>
+              </ul>
+              <div class="project-card__tech">
+                <span>Java</span><span>NetBeans</span><span>Batch Script</span
+                ><span>CSV</span><span>Email API</span>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
       <!-- ================= EXPERIENCE ================= -->
-<section id="experience" class="section" aria-labelledby="experience-heading">
-  <div class="container">
-    <div class="section__header reveal">
-      <p class="section__eyebrow">Experience</p>
-      <h2 id="experience-heading" class="section__title">
-        Practical experience & internships
-      </h2>
-      <p class="section__subtitle">
-        Hands-on exposure where I applied my technical skills in real-world scenarios.
-      </p>
-    </div>
-
-    <div class="timeline">
-
-      <!-- Experience 1 -->
-      <article class="timeline__item reveal">
-        <div class="timeline__marker"></div>
-        <div class="timeline__content card">
-          <h3 class="card__title">Full Stack Web Developer Intern</h3>
-          <p class="card__subtitle">iTech Academy · Internship</p>
-          <p class="card__body">
-            Worked on real-world web development projects using modern technologies.
-            Gained hands-on experience in both frontend and backend development.
-          </p>
-          <ul class="project-card__features">
-            <li>Developed responsive UI using HTML, CSS, and React</li>
-            <li>Worked with Node.js and SQL for backend logic</li>
-            <li>Collaborated using Git & GitHub</li>
-          </ul>
-        </div>
-      </article>
-      <!-- Experience 2 -->
-      <article class="timeline__item reveal">
-        <div class="timeline__marker"></div>
-        <div class="timeline__content card">
-          <h3 class="card__title">App Developer Intern</h3>
-          <p class="card__subtitle">RGreen Technologies · Internship</p>
-          <p class="card__body">
-            Developed and maintained desktop applications with a focus on performance and usability. Gained hands-on experience in debugging, optimizing code, and implementing real-world software solutions.
-          </p>
-          <ul class="project-card__features">
-            <li>Developed desktop-based user interfaces using Java Swing in Apache NetBeans</li>
-            <li>Implemented backend logic using Java </li>
-            <li>Collaborated with team members using Git & GitHub</li>
-          </ul>
-        </div>
-      </article>
-      <!-- Experience 3 -->
-      <article class="timeline__item reveal">
-        <div class="timeline__marker"></div>
-        <div class="timeline__content card">
-          <h3 class="card__title">Software Developer Intern</h3>
-          <p class="card__subtitle">Zelid Technologies · Internship</p>
-          <p class="card__body">
-            Worked on both frontend and backend development to build complete web applications, gaining hands-on experience in full-stack development and deployment.
-          </p>
-          <ul class="project-card__features">
-            <li>Frontend Development using HTML, CSS, and JavaScript</li>
-            <li>Understanding of Backend Development Basics</li>
-            <li>Knowledge of AI Model Deployment</li>
-            
-            
-          </ul>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= Education ================= -->
-      <section id="education" class="section" aria-labelledby="education-heading">
+      <section
+        id="experience"
+        class="section section--alt"
+        aria-labelledby="experience-heading"
+      >
         <div class="container">
           <div class="section__header reveal">
-            <p class="section__eyebrow">Education</p>
+            <p class="eyebrow">// experience</p>
+            <h2 id="experience-heading" class="section__title">
+              Practical experience &amp; internships
+            </h2>
+            <p class="section__subtitle">
+              Hands-on exposure applying technical skills to real-world
+              scenarios.
+            </p>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline__track">
+              <span class="timeline__progress"></span>
+            </div>
+
+            <!-- iTech academy -->
+
+            <article class="timeline__item reveal">
+              <div class="timeline__marker"></div>
+              <div class="timeline__content card glass tilt">
+                <h3 class="card__title">Full Stack Web Developer Intern</h3>
+                <p class="card__subtitle">iTech Academy</p>
+                <p class="card__body">
+                  Designed and developed web applications while gaining
+                  practical experience in frontend and backend technologies.
+                </p>
+                <ul class="project-card__features">
+                  <li>Built responsive interfaces using HTML, CSS and React</li>
+                  <li>Implemented backend logic using Node.js and SQL</li>
+                  <li>Integrated APIs and managed data flow</li>
+                  <li>Collaborated using Git and GitHub</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Zelid Technologies -->
+
+            <article class="timeline__item reveal">
+              <div class="timeline__marker"></div>
+
+              <div class="timeline__content card glass tilt">
+                <h3 class="card__title">Software Developer Intern</h3>
+
+                <p class="card__subtitle">Zelid Technologies</p>
+
+                <p class="card__body">
+                  Developed a centralized notification dashboard that aggregates
+                  Instagram notifications into a single interface, making it
+                  easier to monitor and manage user interactions in real time.
+                </p>
+
+                <ul class="project-card__features">
+                  <li>
+                    Built a centralized dashboard for Instagram notifications
+                  </li>
+                  <li>
+                    Integrated APIs to fetch and display notification data
+                  </li>
+                  <li>
+                    Designed responsive user interfaces using HTML, CSS and
+                    JavaScript
+                  </li>
+
+                  <li>Collaborated using Git and GitHub</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- RGreen Technologies -->
+
+            <article class="timeline__item reveal">
+              <div class="timeline__marker"></div>
+
+              <div class="timeline__content card glass tilt">
+                <h3 class="card__title">App Developer Intern</h3>
+
+                <p class="card__subtitle">RGreen Technologies</p>
+
+                <p class="card__body">
+                  Developed an automated employee attendance tracking system
+                  that calculates working hours from punch records and generates
+                  weekly reports for employees.
+                </p>
+
+                <ul class="project-card__features">
+                  <li>
+                    Built an attendance tracker using Java Swing and Apache
+                    NetBeans
+                  </li>
+                  <li>
+                    Calculated daily, weekly and monthly working hours
+                    automatically
+                  </li>
+                  <li>
+                    Generated and sent employee reports using the SMTP protocol
+                  </li>
+                  <li>
+                    Automated email notifications every weekend using Windows
+                    Task Scheduler
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- PetOlife -->
+
+            <article class="timeline__item reveal">
+              <div class="timeline__marker"></div>
+
+              <div class="timeline__content card glass tilt">
+                <h3 class="card__title">Frontend Developer Intern</h3>
+
+                <p class="card__subtitle">
+                  PetOlife Technologies Private Limited
+                </p>
+
+                <p class="card__body">
+                  Worked on building responsive and user-friendly interfaces for
+                  a pet healthcare platform, collaborating with the team to
+                  create modern web experiences.
+                </p>
+
+                <ul class="project-card__features">
+                  <li>Developed responsive interfaces using React and CSS</li>
+                  <li>Built reusable UI components and landing pages</li>
+                  <li>Collaborated with designers and developers</li>
+                  <li>Improved accessibility and user experience</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= EDUCATION ================= -->
+      <section
+        id="education"
+        class="section"
+        aria-labelledby="education-heading"
+      >
+        <div class="container">
+          <div class="section__header reveal">
+            <p class="eyebrow">// education</p>
             <h2 id="education-heading" class="section__title">
               My academic journey
             </h2>
             <p class="section__subtitle">
-             My educational background that shaped my technical foundation.
+              The educational background that shaped my technical foundation.
             </p>
           </div>
 
           <div class="projects__grid">
-            <!--college -->
-            <article class="card project-card reveal">
+            <article class="card glass project-card tilt reveal">
               <div class="project-card__header">
                 <h3 class="card__title">
-                  B.E Computer Science Engineering
-                </h3>
-                </div>
-                <p class="card__subtitle">AAA College of Engineering and Technology</p>
-              <p class="card__body">
-                Currently pursuing my degree with a focus on software development, web technologies, and problem solving
-              </p>
-              <p><b>Year:</b> 2023 – 2027</p>
-              <p><b>CGPA :</b> 8</p>
-            </article>
-
-            <!-- School -->
-            <article class="card project-card reveal">
-              <div class="project-card__header">
-                <h3 class="card__title">
-                  Higher Secondary Education
+                  🎓 B.E. Computer Science and Engineering
                 </h3>
               </div>
-              <p class="card__subtitle">S.S.H.N.Hr.Sec.School</p>
-              <p class="card__body">
-                Completed with focus on Mathematics and Science.
+              <p class="card__subtitle">
+                AAA College of Engineering and Technology
               </p>
-              <p><b>Year:</b> 2021 – 2023</p>
-              <p><b>Percentage :</b> 78.8</p>
+              <p class="card__body">
+                Pursuing a bachelor's degree with a strong foundation in
+                software development, artificial intelligence, web technologies,
+                and problem-solving.
+              </p>
+              <div class="edu-meta">
+                <span><strong>Year:</strong> 2023 – 2027</span>
+                <span><strong>CGPA:</strong> 8.0</span>
+              </div>
             </article>
 
-            
-            
-            
+            <article class="card glass project-card tilt reveal">
+              <div class="project-card__header">
+                <h3 class="card__title">🏫 Higher Secondary Education</h3>
+              </div>
+              <p class="card__subtitle">S.S.H.N. Hr. Sec. School</p>
+              <p class="card__body">
+                Completed higher secondary education with a strong foundation in
+                Mathematics and Physics
+              </p>
+              <div class="edu-meta">
+                <span><strong>Year:</strong> 2021 – 2023</span>
+                <span><strong>Percentage:</strong> 78.8%</span>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -636,9 +872,9 @@ I’m a continuous learner, actively exploring modern web technologies, UI/UX pr
       >
         <div class="container">
           <div class="section__header reveal">
-            <p class="section__eyebrow">Certifications &amp; Achievements</p>
+            <p class="eyebrow">// certifications</p>
             <h2 id="certifications-heading" class="section__title">
-              Growing through structured learning
+              Certifications & Professional Learning
             </h2>
             <p class="section__subtitle">
               Formal training and achievements that support my technical
@@ -646,53 +882,83 @@ I’m a continuous learner, actively exploring modern web technologies, UI/UX pr
             </p>
           </div>
 
-          <div class="timeline">
-            <article class="timeline__item reveal">
-              <div class="timeline__marker"></div>
-              <div class="timeline__content card">
+          <div class="cert-grid">
+            <article class="cert-card">
+              <div class="cert-card__inner">
+                <div class="cert-card__progress">
+                  <span class="cert-card__progress-bar"></span>
+                </div>
+
+                <h3 class="card__title">Data Analytics with Python</h3>
+                <p class="card__subtitle">NPTEL</p>
+                <p class="card__body">
+                  Fundamentals of data analytics with Python — preprocessing,
+                  exploratory analysis and visualization using NumPy, Pandas and
+                  Matplotlib.
+                </p>
+                <div class="project-card__actions">
+                  <a
+                    href="./images/nptel-certificate.jpg"
+                    class="btn btn--ghost btn--sm"
+                    target="_blank"
+                  >
+                    View Certificate
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="cert-card">
+              <div class="cert-card__inner">
+                <div class="cert-card__progress">
+                  <span class="cert-card__progress-bar"></span>
+                </div>
+
+                <h3 class="card__title">
+                  Problem Solving &amp; Programming Using C
+                </h3>
+                <p class="card__subtitle">eBox Training Institute</p>
+                <p class="card__body">
+                  Strong problem-solving foundation using C — control
+                  statements, functions, arrays and pointers — built through
+                  hands-on exercises and mini programs.
+                </p>
+                <div class="project-card__actions">
+                  <a
+                    href="./images/c-certificate.jpg"
+                    class="btn btn--ghost btn--sm"
+                    target="_blank"
+                  >
+                    View Certificate
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="cert-card">
+              <div class="cert-card__inner">
+                <div class="cert-card__progress">
+                  <span class="cert-card__progress-bar"></span>
+                </div>
+
                 <h3 class="card__title">
                   Oracle Cloud Infrastructure Certification
                 </h3>
                 <p class="card__subtitle">Oracle Cloud · Foundational Level</p>
                 <p class="card__body">
-                  Gained foundational knowledge of Oracle Cloud Infrastructure
-                  (OCI), including core concepts such as compute, storage,
-                  networking, identity and access management, and cloud
-                  security. Learned how cloud services are used to deploy,
-                  manage, and scale applications efficiently.
+                  Foundational knowledge of OCI — compute, storage, networking,
+                  identity &amp; access management, and cloud security — and how
+                  cloud services deploy, manage and scale applications.
                 </p>
-              </div>
-            </article>
-
-            <article class="timeline__item reveal">
-              <div class="timeline__marker"></div>
-              <div class="timeline__content card">
-                <h3 class="card__title">Data Analytics with Python</h3>
-                <p class="card__subtitle">NPTEL</p>
-                <p class="card__body">
-                  Learned the fundamentals of data analytics using Python,
-                  including data preprocessing, exploratory data analysis, and
-                  basic visualization. Worked with libraries such as NumPy,
-                  Pandas, and Matplotlib to analyze datasets and extract
-                  meaningful insights.
-                </p>
-              </div>
-            </article>
-
-            <article class="timeline__item reveal">
-              <div class="timeline__marker"></div>
-              <div class="timeline__content card">
-                <h3 class="card__title">
-                  Problem solving and programming using C language
-                </h3>
-                <p class="card__subtitle">eBox Training Institute</p>
-                <p class="card__body">
-                  Developed strong problem-solving skills using the C
-                  programming language by practicing structured programming
-                  concepts, control statements, functions, arrays, and pointers.
-                  Built a solid foundation in algorithmic thinking through
-                  hands-on exercises and mini programs.
-                </p>
+                <div class="project-card__actions">
+                  <a
+                    href="./images/oci-certificate.jpg"
+                    class="btn btn--ghost btn--sm"
+                    target="_blank"
+                  >
+                    View Certificate
+                  </a>
+                </div>
               </div>
             </article>
           </div>
@@ -703,23 +969,23 @@ I’m a continuous learner, actively exploring modern web technologies, UI/UX pr
       <section id="contact" class="section" aria-labelledby="contact-heading">
         <div class="container">
           <div class="section__header reveal">
-            <p class="section__eyebrow">Contact</p>
+            <p class="eyebrow">// contact</p>
             <h2 id="contact-heading" class="section__title">
-              Let’s build something meaningful
+              Let's Connect & Collaborate
             </h2>
             <p class="section__subtitle">
-              Whether it’s an internship, a project idea, or just a conversation
-              about tech, I’d love to hear from you.
+              Open to internships, freelance opportunities, collaborations, and
+              conversations about AI, web development, and technology.
             </p>
           </div>
 
           <div class="contact__layout">
             <div class="contact__info reveal">
               <p class="contact__text">
-                I’m actively looking for entry-level opportunities, internships,
-                and collaborative projects where I can apply my skills, learn
-                from experienced developers, and contribute to real-world
-                solutions.
+                I am actively seeking internships, entry-level roles, and
+                collaborative projects in AI and full-stack development. Feel
+                free to reach out if you'd like to discuss opportunities, ideas,
+                or innovative solutions.
               </p>
               <ul class="contact__links" aria-label="Social links">
                 <li>
@@ -727,10 +993,9 @@ I’m a continuous learner, actively exploring modern web technologies, UI/UX pr
                     href="https://www.linkedin.com/in/anupriya-ganesan-535668346"
                     target="_blank"
                     rel="noopener"
-                    class="contact__link"
+                    class="contact__link tilt"
                   >
-                    <span class="contact__icon">in</span>
-                    <span>LinkedIn</span>
+                    <span class="contact__icon">in</span><span>LinkedIn</span>
                   </a>
                 </li>
                 <li>
@@ -738,65 +1003,68 @@ I’m a continuous learner, actively exploring modern web technologies, UI/UX pr
                     href="https://github.com/ANUPRIYA1881"
                     target="_blank"
                     rel="noopener"
-                    class="contact__link"
+                    class="contact__link tilt"
                   >
-                    <span class="contact__icon">GH</span>
-                    <span>GitHub</span>
+                    <span class="contact__icon">GH</span><span>GitHub</span>
                   </a>
                 </li>
                 <li>
                   <a
-                    href="mailto:anupriyaganesan1846@example.com"
-                    class="contact__link"
+                    href="mailto:anupriyaganesan1846@gmail.com"
+                    class="contact__link tilt"
                   >
-                    <span class="contact__icon">@</span>
-                    <span>anupriyaganesan1846@gmail.com</span>
+                    <span class="contact__icon">@</span
+                    ><span>anupriyaganesan1846@gmail.com</span>
                   </a>
+                </li>
+                <li>
+                  <a href="Anu_Resume.pdf" class="contact__link tilt" download>
+                    <span class="contact__icon">📄</span><span>Résumé</span></a
+                  >
                 </li>
               </ul>
             </div>
 
-            <form class="contact__form card reveal" novalidate>
+            <form class="contact__form card glass reveal" novalidate>
               <div class="form__group">
-                <label for="name">Name</label>
                 <input
                   type="text"
                   id="name"
                   name="name"
-                  placeholder="Your name"
+                  placeholder=" "
                   required
                 />
+                <label for="name">Your Name</label>
               </div>
-
               <div class="form__group">
-                <label for="email">Email</label>
                 <input
                   type="email"
                   id="email"
                   name="email"
-                  placeholder="you@example.com"
+                  placeholder=" "
                   required
                 />
+                <label for="email">Your Email</label>
               </div>
-
               <div class="form__group">
-                <label for="message">Message</label>
                 <textarea
                   id="message"
                   name="message"
                   rows="4"
-                  placeholder="Share your ideas or opportunities..."
+                  placeholder=" "
                   required
                 ></textarea>
+                <label for="message">Tell me about your project</label>
               </div>
-
-              <button type="submit" class="btn btn--primary form__submit">
-                Send Message
+              <button
+                type="submit"
+                class="btn btn--primary form__submit magnetic"
+              >
+                <span>Let's Connect</span>
               </button>
-
               <p class="form__note">
-                This form is for demonstration. You can also reach me directly
-                via email.
+                Prefer email? Reach me directly at
+                anupriyaganesan1846@gmail.com.
               </p>
             </form>
           </div>
@@ -807,30 +1075,36 @@ I’m a continuous learner, actively exploring modern web technologies, UI/UX pr
     <!-- ================= FOOTER ================= -->
     <footer class="site-footer">
       <div class="container site-footer__inner">
-        <p class="site-footer__text">
-          Designed &amp; Built by <span class="accent-text">Anu</span> ·
-          <span id="year"></span>
-        </p>
+        <div class="site-footer__content">
+          <h3 class="footer__name">Anupriya Ganesan</h3>
+
+          <p class="footer__role">AI Engineer · Full-Stack Developer</p>
+
+          <p class="site-footer__text">
+            Passionate about building intelligent solutions with AI and modern
+            web technologies.
+          </p>
+        </div>
+        <p>© <span id="year"></span> Anupriya Ganesan. All rights reserved.</p>
+        <p>Designed and built with ❤️ using HTML, CSS and JavaScript.</p>
         <div class="site-footer__social">
           <a
             href="https://www.linkedin.com/in/anupriya-ganesan-535668346"
             target="_blank"
             rel="noopener"
             aria-label="LinkedIn"
+            >in</a
           >
-            in
-          </a>
           <a
             href="https://github.com/ANUPRIYA1881"
             target="_blank"
             rel="noopener"
             aria-label="GitHub"
+            >GH</a
           >
-            GH
-          </a>
-          <a href="mailto:anupriyaganesan1846@example.com" aria-label="Email">
-            @
-          </a>
+          <a href="mailto:anupriyaganesan1846@gmail.com" aria-label="Email"
+            >@</a
+          >
         </div>
       </div>
     </footer>
@@ -839,6 +1113,7 @@ I’m a continuous learner, actively exploring modern web technologies, UI/UX pr
       <p class="toast__message">Thank you! Your message has been recorded.</p>
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
