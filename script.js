@@ -365,7 +365,6 @@ if (contactForm && toast) {
     opacity: 0.5,
   });
   const mesh = new THREE.Mesh(geometry, material);
-  mesh.position.set(2.6, 0.4, 0);
   scene.add(mesh);
 
   const geometry2 = new THREE.IcosahedronGeometry(1.1, 0);
@@ -376,8 +375,42 @@ if (contactForm && toast) {
     opacity: 0.4,
   });
   const mesh2 = new THREE.Mesh(geometry2, material2);
-  mesh2.position.set(-3.4, -1.2, -1);
   scene.add(mesh2);
+
+  // Layout (position/scale/camera distance) changes with viewport width so
+  // both shapes stay inside the camera's frustum instead of being pushed
+  // out of frame on narrow screens. A perspective camera's *horizontal*
+  // field of view shrinks as aspect ratio shrinks, which is why the big
+  // ball got clipped and the small one vanished on mobile before.
+  const applyLayout = () => {
+    width = heroSection.clientWidth;
+    height = heroSection.clientHeight;
+
+    if (width <= 520) {
+      camera.position.z = 11;
+      mesh.position.set(1.5, 0.5, 0);
+      mesh2.position.set(-1.6, -1.0, -1);
+      mesh.scale.setScalar(0.8);
+      mesh2.scale.setScalar(0.85);
+    } else if (width <= 980) {
+      camera.position.z = 9.5;
+      mesh.position.set(2.1, 0.45, 0);
+      mesh2.position.set(-2.5, -1.1, -1);
+      mesh.scale.setScalar(0.9);
+      mesh2.scale.setScalar(1);
+    } else {
+      camera.position.z = 9;
+      mesh.position.set(2.6, 0.4, 0);
+      mesh2.position.set(-3.4, -1.2, -1);
+      mesh.scale.setScalar(1);
+      mesh2.scale.setScalar(1);
+    }
+
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height);
+  };
+  applyLayout();
 
   // Particle field
   const particleCount = 220;
@@ -430,11 +463,18 @@ if (contactForm && toast) {
     renderer.render(scene, camera);
   }
 
-  window.addEventListener("resize", () => {
-    width = heroSection.clientWidth;
-    height = heroSection.clientHeight;
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-    renderer.setSize(width, height);
-  });
+  window.addEventListener("resize", applyLayout);
 })();
+
+const traceObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle("in-view", entry.isIntersecting);
+    });
+  },
+  { threshold: 0.3 },
+);
+
+document
+  .querySelectorAll(".trace-card")
+  .forEach((card) => traceObserver.observe(card));
